@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #fff;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        li span {
+            flex-grow: 1;
+        }
+        li a {
+            margin-left: 10px;
+            text-decoration: none;
+            color: #2196F3;
+            font-weight: bold;
+        }
+        li a:hover {
+            text-decoration: underline;
+        }
+        strike {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+    <form action="/add" method="POST">
+        <input type="text" name="description" placeholder="New task" required />
+        <button type="submit">Add</button>
+    </form>
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <span>
+                {% if task[2] %}
+                    <strike>{{ task[1] }}</strike>
+                {% else %}
+                    {{ task[1] }}
+                {% endif %}
+            </span>
+            <a href="/toggle/{{ task[0] }}">Toggle</a>
+            <a href="/edit/{{ task[0] }}">Edit</a>
+            <a href="/delete/{{ task[0] }}">Delete</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
